@@ -508,7 +508,7 @@
           </div>
           <div class="reason">
             <h3>When something breaks, see why</h3>
-            <p>A red part opens with what is wrong, the features and scenarios that depend on it, the recent commits to its code and what the inspection noted there. Investigate asks your agent to rank the likely causes: a weakness in the design, a fault in the cloud or a service, or a recent change.</p>
+            <p>A red part opens with what is wrong, the features and scenarios that depend on it, the recent commits to its code and what the inspection noted there. Investigate asks your agent to rank the likely causes: a weakness in the design, a fault in the cloud or a service, or a recent change. Then fix it with your agent, and add the test or promise that would have caught it.</p>
           </div>
           <div class="reason">
             <h3>Plan a change, and try it first</h3>
@@ -567,8 +567,8 @@
           </div>
           <div class="flow-step">
             <div class="flow-num">7</div>
-            <h3>Investigate a failure</h3>
-            <p>Select a part that turned yellow or red, see what depends on it and what changed in its code, and have your agent weigh the design, the cloud and the recent change.</p>
+            <h3>Investigate a live issue</h3>
+            <p>When a part turns yellow or red, Investigate has your agent work out what is wrong and what most likely caused it. Then fix it with your agent, and add the test or promise that would have caught it, so it does not happen again.</p>
           </div>
           <div class="flow-step">
             <div class="flow-num">8</div>
@@ -632,7 +632,8 @@
           <p>Your own alerting decides when someone should look. BigBrain is where you go when it does.</p>
           <ul>
             <li><strong>What is wrong, and what depends on it.</strong> A part that needs review opens a panel with what is wrong, where inside it, the features and scenarios that depend on it, the recent commits to its code, and what the inspection noted there.</li>
-            <li><strong>Investigate.</strong> Your agent weighs three explanations and ranks them: a weakness in the design that the load exposes, a fault in the infrastructure or in a service the system depends on, or a recent change to the code. Each change it suggests can become a To Do.</li>
+            <li><strong>Investigate.</strong> Your agent weighs three explanations and ranks them: a weakness in the design that the load exposes, a fault in the infrastructure or in a service the system depends on, or a recent change to the code. It reads your code and the figures in the question, and its answer is kept with the system's other answers.</li>
+            <li><strong>Fix it, and keep it from coming back.</strong> Each change the agent suggests can become a To Do, which goes to your agent as a prompt to fix, and you approve the change in your own project as always. Then close the gap that let it through: a To Do for the test that would have caught it, or a promise for the rule it broke, which your agent checks against the code from then on.</li>
             <li><strong>Asking why.</strong> Right-click a counter and Ask for More Detail or Ask About the Ratio writes a question for your agent. It answers from your code, with one read-only command for you to run with your own sign-in.</li>
           </ul>
         </div>
