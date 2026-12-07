@@ -8,11 +8,11 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="description" content="Explore BigBrainCorp's products: OSSScan, AI-assisted open source license and security analysis, and Too Many Comics, the comic book inventory app for iPhone." />
+  <meta name="description" content="Explore BigBrainCorp's products: OSSScan, AI-assisted open source license and security analysis, Too Many Comics, the comic book inventory app for iPhone, and BigBrain System Visualizer, a map of your software system that your own coding agent draws, now in beta." />
   <link rel="canonical" href="https://bigbraincorp.com/products.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Products | BigBrainCorp" />
-  <meta property="og:description" content="Explore BigBrainCorp's products: OSSScan, AI-assisted open source license and security analysis, and Too Many Comics, the comic book inventory app for iPhone." />
+  <meta property="og:description" content="Explore BigBrainCorp's products: OSSScan, AI-assisted open source license and security analysis, Too Many Comics, the comic book inventory app for iPhone, and BigBrain System Visualizer, a map of your software system that your own coding agent draws, now in beta." />
   <meta property="og:url" content="https://bigbraincorp.com/products.html" />
   <meta property="og:image" content="https://bigbraincorp.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -20,7 +20,7 @@
   <meta property="og:site_name" content="BigBrainCorp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Products | BigBrainCorp" />
-  <meta name="twitter:description" content="Explore BigBrainCorp's products: OSSScan, AI-assisted open source license and security analysis, and Too Many Comics, the comic book inventory app for iPhone." />
+  <meta name="twitter:description" content="Explore BigBrainCorp's products: OSSScan, AI-assisted open source license and security analysis, Too Many Comics, the comic book inventory app for iPhone, and BigBrain System Visualizer, a map of your software system that your own coding agent draws, now in beta." />
   <meta name="twitter:image" content="https://bigbraincorp.com/og-image.png" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -128,6 +128,19 @@
       flex-shrink: 0;
       box-shadow: 0 0 0 1px #d0d9e8;
     }
+    .beta-pill {
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #1056b8;
+      border: 1px solid #1056b8;
+      border-radius: 999px;
+      padding: 3px 9px;
+    }
     .soon-badge {
       width: 56px;
       height: 56px;
@@ -206,6 +219,7 @@
         <a href="about.html">About</a>
         <a href="https://ossscan.com" target="_blank" rel="noreferrer">OSSScan</a>
         <a href="https://www.toomanycomics.app" target="_blank" rel="noreferrer">Too Many Comics</a>
+        <a href="bigbrain-visualizer.html">BigBrain Visualizer</a>
         <a href="https://ossscan.com" target="_blank" rel="noreferrer" class="btn-nav">Visit OSSScan</a>
       </nav>
     </div>
@@ -221,6 +235,18 @@
     <section>
       <div class="wrap">
         <h2>Current BigBrainCorp offerings.</h2>
+        <div class="callout">
+          <img src="BigBrainVisualizer.png" alt="BigBrain Visualizer icon" />
+          <div>
+            <h3>BigBrain System Visualizer <span class="beta-pill">Beta</span></h3>
+            <p>Your agent wrote more code than you can read. Walk what it built. Then watch it run.</p>
+            <p>BigBrain System Visualizer is a Mac app that shows a software system as a 3D map a non-programmer can walk, built and kept current by your own coding agent, Claude Code or GitHub Copilot. Play the scenarios step by step in plain words, find what nobody asked for, ask any part a question and get the code's answer, and run an inspection with your team or an outside expert who never sees the code. Once the system is live, the same map shows it running: where the calls go, what is failing and why, and what a change will touch before you make it. Your code never leaves your Mac. The demos and the viewers are free; a system of your own is a subscription.</p>
+            <div class="cta-actions">
+              <a class="button" href="bigbrain-visualizer.html">See BigBrain System Visualizer</a>
+              <a class="button" href="bigbrain-visualizer.html#download">Download for Mac</a>
+            </div>
+          </div>
+        </div>
         <div class="callout">
           <img src="OSSScan.png" alt="OSSScan icon" />
           <div>
@@ -257,7 +283,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>&copy; 2026 BigBrainCorp LLC &middot; <a href="index.html">Home</a> &middot; <a href="products.html">Products</a> &middot; <a href="https://ossscan.com" target="_blank" rel="noreferrer">OSSScan</a> &middot; <a href="https://www.toomanycomics.app" target="_blank" rel="noreferrer">Too Many Comics</a> &middot; <a href="privacy.html">Privacy</a></p>
+      <p>&copy; 2026 BigBrainCorp LLC &middot; <a href="index.html">Home</a> &middot; <a href="products.html">Products</a> &middot; <a href="https://ossscan.com" target="_blank" rel="noreferrer">OSSScan</a> &middot; <a href="https://www.toomanycomics.app" target="_blank" rel="noreferrer">Too Many Comics</a> &middot; <a href="bigbrain-visualizer.html">BigBrain Visualizer</a> &middot; <a href="privacy.html">Privacy</a></p>
     </div>
   </footer>
 </body>
