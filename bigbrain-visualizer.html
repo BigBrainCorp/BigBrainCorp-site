@@ -8,12 +8,12 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-  <meta name="description" content="BigBrain System Visualizer is a Mac app that shows a software system as a map a non-programmer can walk, built and kept current by your own coding agent. Free demos and viewers; a subscription for systems of your own." />
+  <meta name="description" content="BigBrain System Visualizer is a Mac app that shows a software system as a map a non-programmer can walk, built and kept current by your own coding agent. Once the system is live, the same map shows it running, helps you find why something failed, and plans the next change. Free demos and viewers; a subscription for systems of your own." />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href="https://bigbraincorp.com/bigbrain-visualizer.html" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="BigBrain System Visualizer | BigBrainCorp" />
-  <meta property="og:description" content="BigBrain System Visualizer is a Mac app that shows a software system as a map a non-programmer can walk, built and kept current by your own coding agent. Free demos and viewers; a subscription for systems of your own." />
+  <meta property="og:description" content="BigBrain System Visualizer is a Mac app that shows a software system as a map a non-programmer can walk, built and kept current by your own coding agent. Once the system is live, the same map shows it running, helps you find why something failed, and plans the next change. Free demos and viewers; a subscription for systems of your own." />
   <meta property="og:url" content="https://bigbraincorp.com/bigbrain-visualizer.html" />
   <meta property="og:image" content="https://bigbraincorp.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -21,7 +21,7 @@
   <meta property="og:site_name" content="BigBrainCorp" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="BigBrain System Visualizer | BigBrainCorp" />
-  <meta name="twitter:description" content="BigBrain System Visualizer is a Mac app that shows a software system as a map a non-programmer can walk, built and kept current by your own coding agent. Free demos and viewers; a subscription for systems of your own." />
+  <meta name="twitter:description" content="BigBrain System Visualizer is a Mac app that shows a software system as a map a non-programmer can walk, built and kept current by your own coding agent. Once the system is live, the same map shows it running, helps you find why something failed, and plans the next change. Free demos and viewers; a subscription for systems of your own." />
   <meta name="twitter:image" content="https://bigbraincorp.com/og-image.png" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -206,6 +206,8 @@
       margin-top: 8px;
     }
     @media (min-width: 700px) { .flow-steps { grid-template-columns: 1fr 2.4fr 1fr 1fr 1fr; } }
+    @media (min-width: 700px) { .flow-steps.live { grid-template-columns: 1fr 1fr 1fr; } }
+    .flow-then { font-size: 14px; font-weight: 700; color: #1056b8; margin: 28px 0 0; }
     .flow-step {
       display: flex;
       flex-direction: column;
@@ -262,7 +264,7 @@
     .story h3 { font-size: 18px; margin: 0 0 10px; }
     .story p { font-size: 15px; color: #445; line-height: 1.65; margin: 0; }
 
-    /* Coming next: one block for each capability, and the list of demos */
+    /* Activity: one block for each use, and the list of demos */
     .capability { margin-top: 28px; }
     .capability h3 { font-size: 20px; margin: 0 0 10px; }
     .row.demo-break { background: #f4f7fc; }
@@ -423,12 +425,13 @@
           <img src="BigBrainVisualizer.png" alt="BigBrain Visualizer icon" />
           <span>BigBrain System Visualizer</span>
         </div>
-        <h1>Your agent wrote more code than you can read.<br />Walk what it built.</h1>
+        <h1>Your agent wrote more code than you can read.<br />Walk what it built. Then watch it run.</h1>
         <div style="margin-bottom:16px;"><span class="beta-pill">Closed beta</span></div>
         <p class="hero-sub hero-lead">AI changed how we write software. Now we need to change how we review it.</p>
         <p class="hero-sub">When AI agents can generate more code than a human can realistically read, understanding a system line by line no longer scales.</p>
         <p class="hero-sub">BigBrain System Visualizer takes a different approach. Instead of asking you to read everything your agent wrote, it lets you walk what your agent built.</p>
         <p class="hero-sub">Because understanding the system matters more than reading every line.</p>
+        <p class="hero-sub">And once people use it, the same map shows the system running: where the calls go, what is failing and why, and what a change will touch before you make it.</p>
         <div class="hero-actions">
           <a href="#download">Download for Mac</a>
         </div>
@@ -454,6 +457,7 @@
         <p>BigBrain System Visualizer, BigBrain Visualizer for short, shows the whole system as a 3D map, and the system is more than its code. The map holds the parts of the code and the connections between them, the cloud resources the code runs on, since much of what can go wrong is in the gateway, the storage or the network rule rather than in any line, and the tests built for it, so each step shows which tests check it. The scenarios run through all of it, laid out so that someone who does not read code can walk the map and follow what the system does. Your agent reads the code and draws the map; you play the scenarios that matter, ask questions, leave comments and To Do's, and mark each part inspected. A developer or a specialist walks the same rooms with the detail they need: files, functions and the cited lines a click away. One map, with the plain words on top and the technical ones underneath, so the owner, the developer and the specialist can talk about the same thing, and the owner can say, having seen it, that the system does what they asked for and nothing else.</p>
         <p>A home inspector knows where to look and what to ask. Most owners do not, and the app does not expect you to. It comes with a stock question for each area that matters in any system: security, reliability, performance and scale, maintainability, data, cost and testing. Each is put to your agent with one click and counted in the inspection. When you are looking at a part or a step and do not know what to ask, What should I ask? proposes the questions worth asking about exactly that. And What if plays what happens when a step goes wrong: the payment fails halfway, or the same payment event arrives twice. Promises are the rules you could say in your sleep, in your own words: a person is never charged twice, nobody can see another member's bookings. Your agent checks each one against the code and answers guaranteed, not guaranteed and what could break it, or could not settle it, and says whether a test checks the rule itself. Together they turn a walk through the system into an inspection that brings out the issues that need addressing, including the ones you did not know to look for.</p>
         <p>Even with that help, a review by a human expert you trust still matters. The usual price is high: source access to grant, a repository to open, and agreements to sign before anyone looks at anything. BigBrain Visualizer lets you share some or all of your system instead: the scenarios you choose, with the parts of the map and the cloud resources they pass through, in one file that carries no source code. The reviewer opens it in a free viewer, walks it apart from your code and your Mac, and leaves findings, comments, To Do's and questions. You bring the file back in, go through each recommendation with your own agent, which has the code to answer with, accept what belongs in the map, and turn it into work to do.</p>
+        <p>An inspection is not the end of it. Once people live in a house, the same floor plan tells you which rooms are in use, where a pipe is leaking, and what a new kitchen will disturb. The map does the same once your system is live. Switch it from Inspection to <a href="#activity">Activity</a> and it shows the system running, read from the monitoring your cloud already does: calls moving between the parts, the busy ones and the idle ones, and counters for what people do, such as bookings and payments. When a part turns red, it is on a map that already knows which features pass through it, which commits last changed its code and what the inspection said about it, so your agent can weigh whether the design, the cloud or a recent change is to blame. And when a part has to change, the same map says what the change touches, keeps how it was doing before, lets you try the change before your users meet it, and sets the after beside the before.</p>
       </div>
     </section>
 
@@ -461,7 +465,7 @@
       <div class="wrap wide">
         <div class="section-label">Why people choose it</div>
         <h2>Top reasons to use BigBrain Visualizer</h2>
-        <p class="section-intro">What a map of your system gives you that a diff, a diagram or a chat does not.</p>
+        <p class="section-intro">What a map of your system gives you that a diff, a diagram, a chat or a monitoring dashboard does not.</p>
         <div class="reasons">
           <div class="reason">
             <h3>Review it without reading it</h3>
@@ -500,6 +504,18 @@
             <p>The map, the answers and the notes live in a library folder of their own on your Mac. Make that folder a private git repository and your teammates join the same library from their own Macs, each walking the parts they know best. Fixes go to your own coding agent as prompts, and you approve every change there, as you always do.</p>
           </div>
           <div class="reason">
+            <h3>Watch it run on the same map</h3>
+            <p>Switch to Activity and the map you inspected shows the system live: calls moving between the parts, the busy ones and the idle ones, and counters for what people do. Drag back over the last day to see an earlier moment. It reads the monitoring your cloud already does, through your own sign-in, and only reads.</p>
+          </div>
+          <div class="reason">
+            <h3>When something breaks, see why</h3>
+            <p>A red part opens with what is wrong, the features and scenarios that depend on it, the recent commits to its code and what the inspection noted there. Investigate asks your agent to rank the likely causes: a weakness in the design, a fault in the cloud or a service, or a recent change.</p>
+          </div>
+          <div class="reason">
+            <h3>Plan a change, and try it first</h3>
+            <p>Plan a Change works out what a change touches, from the map and with no agent, and keeps how each part was doing before. Try the change with Try It while BigBrain watches the parts, record your own results, and after release see each part beside its figures before.</p>
+          </div>
+          <div class="reason">
             <h3>Learn it on the demo first</h3>
             <p>Six demos of one fictitious studio come with the app, with every feature working inside them and a narrated tour of each: three inspect it, and three show it running, in Activity. They need no account and no agent, so you can see what understanding a system looks like before you open your own. <a href="#demos">See the six demos</a>.</p>
           </div>
@@ -510,7 +526,7 @@
     <section class="alt">
       <div class="wrap wide">
         <div class="section-label">How it works</div>
-        <h2>From a folder to a map you can walk, in five steps.</h2>
+        <h2>From a folder to a map you can walk, in five steps. Then the same map, live.</h2>
         <div class="flow-steps">
           <div class="flow-step">
             <div class="flow-num">1</div>
@@ -541,6 +557,24 @@
             <div class="flow-num">5</div>
             <h3>Inspect, report, fix</h3>
             <p>Run an inspection with your team or a specialist, close it with a report, and send the To Do's to your agent to fix. You approve each change in your own project.</p>
+          </div>
+        </div>
+        <p class="flow-then">Then, with the system live, switch the map to Activity.</p>
+        <div class="flow-steps live">
+          <div class="flow-step">
+            <div class="flow-num">6</div>
+            <h3>Watch it run</h3>
+            <p>See the calls flow, which parts are busy and which are idle, and count the features you care about, such as bookings and payments. Slide back over the last day.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">7</div>
+            <h3>Investigate a failure</h3>
+            <p>Select a part that turned yellow or red, see what depends on it and what changed in its code, and have your agent weigh the design, the cloud and the recent change.</p>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">8</div>
+            <h3>Plan the next change</h3>
+            <p>Plan a change from the part, keep the figures before, try it before your users meet it, and compare after release.</p>
           </div>
         </div>
       </div>
@@ -577,35 +611,49 @@
 
     <section class="alt" id="next-release">
       <div class="wrap">
-        <div class="section-label">Coming next</div>
-        <h2>Trying a change before members meet it, and the system running on the map.</h2>
-        <p class="section-intro">Two capabilities come together in the next release. Both are in the demos now, on a fictitious yoga studio, Lotus Lane Studio, whose code and clouds are made up.</p>
-
-        <div class="capability" id="testing">
-          <h3>Testing before a release</h3>
-          <p>A release is inspected on the map before it goes out, and a change is planned and tried before members reach it. Inspecting what changed and the Tests layer work on a system of your own today; planning a change comes with Activity.</p>
-          <ul>
-            <li><strong>Inspect only what changed.</strong> Each inspection keeps a snapshot of the map it inspected. The next one compares the new map with it: new parts are green, changed parts are amber, and the rest fades away. Each person takes the changes they know best, and the report says, change by change, who looked at it. Demo 3, Inspecting a new release, shows it.</li>
-            <li><strong>The Tests layer.</strong> Find the Tests has your coding agent read the tests and tie each one to the parts and scenario steps it checks. Every scenario step has a Tests card, and the Tests checkbox colors the map: green where tests run by themselves, amber where they run only by hand, gray where there are none. What is not tested becomes a To Do with a priority.</li>
-            <li><strong>Planning a change.</strong> Select a part and click Plan a Change. BigBrain works the plan out from the map and the catalog, with no agent: what the change touches, which is the features and scenarios that pass through the part, and the parts to watch afterward. Record the Figures Before keeps how each touched part was doing while nothing has changed. The test pass lists the scenarios to walk, the features to try by hand and the tests tied to the part, and you record each result yourself.</li>
-            <li><strong>Trying it before members meet it.</strong> Before the first test, the plan lists what a test may itself do, such as reach data or a payment service it shares with production. Where there is a staging cloud, the Cloud tab's checkboxes choose which clouds are laid over the map: untick Production and tick Staging, and the same map, features and counters are read against staging. You give each cloud its name yourself, such as Production or Staging, and BigBrain shows your name beside the provider's own name and identifier.</li>
-            <li><strong>A gradual switchover, blue and green.</strong> In demo 6, Planning a change, a larger booking backend, green, is added beside the old one, blue. Green is tried with no members on it, then given 10 percent of the booking requests, then half. At half, green fails about one call in eight while blue fails almost none, so the requests go back to blue in one step. Once green is fixed, it takes 10 percent, half, and then all of them. Each backend's calls, failures and time to answer show on its own resource, side by side.</li>
-            <li><strong>Before and after.</strong> Once the change is released, the plan compares each touched part with its figures before, one measure at a time: calls, the share of calls failing, time to answer and load, each higher, lower or about the same. It is what was observed, not a verdict on the change. BigBrain makes no change in the cloud or the code: people do, and tell the plan.</li>
-          </ul>
-        </div>
+        <div class="section-label">Activity</div>
+        <h2>The same map, live: watch it run, find what broke, plan the next change.</h2>
+        <p class="section-intro">The switch at the top of the window has two sides. Inspection is the map as the code and the cloud were read. Activity shows the system running on that same map, so everything the inspection learned is there when something happens. Demos 4 to 6 show each use on a fictitious yoga studio, Lotus Lane Studio, whose code and clouds are made up.</p>
 
         <div class="capability" id="activity">
-          <h3>Activity: the system running on the map</h3>
-          <p>The switch at the top of the window has two sides. Inspection is the map as the code and the cloud were read. Activity shows the system running on the same map.</p>
+          <h3>Watching it run</h3>
+          <p>Most of the time nothing is wrong. You look over the system the way a store manager walks the floor: where people are, what is busy and what is empty.</p>
           <ul>
             <li><strong>Where the calls go.</strong> Beads on a connection show calls: more beads, moving faster, mean more calls. A pale ring under a part means it is busy, and a dimmed part has nothing happening. A yellow ring means a part is near a limit or failing more calls than it should; a red ring means it is failing, at its limit, or one of your own alerts is firing on it.</li>
             <li><strong>Counters for what people do.</strong> Under Watching, choose the features to count, such as looks at the schedule, bookings and payments. Each shows how many times it has happened and its rate a minute, and a feature that follows another shows its count for each 100 of the one above. BigBrain counts how often, never who or what.</li>
-            <li><strong>From the monitoring your cloud already does.</strong> Activity reads Azure Monitor, with Application Insights for counts by function, and Amazon CloudWatch, through your own sign-in in the Cloud tab. It only reads, it changes nothing, and nothing it reads is kept. The sign-in is held in memory and gone when BigBrain quits. Google Cloud is not read by Activity yet.</li>
             <li><strong>Looking back.</strong> When Activity is switched on, the last day is read once, or 3 or 7 days by a setting. Drag the slider back to see the map and the counters at an earlier moment, and Play runs forward to now.</li>
-            <li><strong>Asking why.</strong> Right-click a counter and Ask for More Detail or Ask About the Ratio writes a question for your agent. It answers from your code, with one read-only command for you to run with your own sign-in.</li>
-            <li><strong>When something is wrong.</strong> A part that needs review opens a panel with what is wrong, where inside it, the features and scenarios that depend on it, the recent commits to its code, and what the inspection noted there. Investigate asks your agent to weigh three explanations and rank them: a weakness in the design that the load exposes, a fault in the infrastructure or in a service the system depends on, or a recent change to the code. Each change it suggests can become a To Do.</li>
+            <li><strong>From the monitoring your cloud already does.</strong> Activity reads Azure Monitor, with Application Insights for counts by function, and Amazon CloudWatch, through your own sign-in in the Cloud tab. It only reads, it changes nothing, and nothing it reads is kept. The sign-in is held in memory and gone when BigBrain quits. Google Cloud is not read by Activity yet.</li>
+            <li><strong>Only where the map fits.</strong> A map is made from code, and nothing in that says the code is what runs in your cloud. So a part whose map is known to differ from what runs there, or whose link to its cloud resource is in doubt, is not drawn as live: it is struck through, and its readings are listed apart, by resource, rather than put on the wrong part.</li>
+            <li><strong>Your clouds, side by side.</strong> Tick which clouds are laid over the map, none, one or several, across Azure, AWS and Google Cloud, and give each a name of your own, such as Production or Staging. Code and Cloud lists where the two are not linked: a part with no resource, or a resource that belongs to no part.</li>
           </ul>
-          <p>Demos 4 to 6, Walking the floor, Something is wrong and Planning a change, show Activity on recorded activity, so nothing is signed in to. On a system of your own, Activity is coming soon: it is still being proven on real accounts before it is switched on for everyone.</p>
+        </div>
+
+        <div class="capability" id="investigate">
+          <h3>When something is wrong</h3>
+          <p>Your own alerting decides when someone should look. BigBrain is where you go when it does.</p>
+          <ul>
+            <li><strong>What is wrong, and what depends on it.</strong> A part that needs review opens a panel with what is wrong, where inside it, the features and scenarios that depend on it, the recent commits to its code, and what the inspection noted there.</li>
+            <li><strong>Investigate.</strong> Your agent weighs three explanations and ranks them: a weakness in the design that the load exposes, a fault in the infrastructure or in a service the system depends on, or a recent change to the code. Each change it suggests can become a To Do.</li>
+            <li><strong>Asking why.</strong> Right-click a counter and Ask for More Detail or Ask About the Ratio writes a question for your agent. It answers from your code, with one read-only command for you to run with your own sign-in.</li>
+          </ul>
+        </div>
+
+        <div class="capability" id="testing">
+          <h3>Planning and trying a change</h3>
+          <p>A change is planned on the map, tried before your users meet it, and compared after release. BigBrain makes no change in the cloud or the code: people do, and tell the plan.</p>
+          <ul>
+            <li><strong>Planning a change.</strong> Select a part and click Plan a Change. BigBrain works the plan out from the map and the catalog, with no agent: what the change touches, which is the features and scenarios that pass through the part, and the parts to watch afterward. Record the Figures Before keeps how each touched part was doing while nothing has changed.</li>
+            <li><strong>The test pass, with what was observed.</strong> The plan lists the scenarios to walk, the features to try by hand and the tests tied to the part, and you record each result yourself. Before the first test it lists what a test may itself do, such as reach data or a payment service it shares with production. Choose how the change is tested: before release, away from the live system; on the live system; or behind a feature flag. With Activity on, Try It watches the parts of a scenario while you do it in your own app, and says what it saw, such as "about 3 calls received between 14:02 and 14:06", never that the step passed.</li>
+            <li><strong>The map of the next release.</strong> Add a Map of the Next Release makes a second, linked map of the code as it will be once the change is released, from the commits on your Mac. It needs no cloud and no staging environment. How the Maps Differ lists what is on one map only, and the map you watch production on changes only when you update it on purpose.</li>
+            <li><strong>The Tests layer.</strong> Find the Tests has your coding agent read the tests and tie each one to the parts and scenario steps it checks. Every scenario step has a Tests card, and the Tests checkbox colors the map: green where tests run by themselves, amber where they run only by hand, gray where there are none. What is not tested becomes a To Do with a priority.</li>
+            <li><strong>A gradual switchover, blue and green.</strong> In demo 6, Planning a change, a larger booking backend, green, is added beside the old one, blue. Green is tried with no members on it, then given 10 percent of the booking requests, then half. At half, green fails about one call in eight while blue fails almost none, so the requests go back to blue in one step. Once green is fixed, it takes 10 percent, half, and then all of them. Each backend's calls, failures and time to answer show on its own resource, side by side.</li>
+            <li><strong>Before and after.</strong> Once the change is released, the plan compares each touched part with its figures before, one measure at a time: calls, the share of calls failing, time to answer and load, each higher, lower or about the same. It is what was observed, not a verdict on the change.</li>
+          </ul>
+        </div>
+
+        <div class="capability" id="beta-clouds">
+          <h3>New, and we would like your help <span class="beta-pill">Beta</span></h3>
+          <p>Activity is the newest part of BigBrain. It has been tried on real Azure accounts. Reading Amazon CloudWatch has so far been tested only against made-up answers in the shapes CloudWatch gives, and reading AWS and Google Cloud resources into the map has not yet been run on a real account. If your system runs on AWS or Google Cloud, trying BigBrain on it in the beta is a real help to us. Write to <a href="mailto:Info@BigBrainCorp.com">Info@BigBrainCorp.com</a> and say which cloud you use.</p>
         </div>
       </div>
     </section>
@@ -635,6 +683,7 @@
           <li><strong>Compared with a diff.</strong> A diff shows lines. The map shows the system, the scenarios a change touches, what else is affected, and what to test again.</li>
           <li><strong>Compared with an architecture diagram.</strong> A diagram is drawn once and goes stale. The map is built from the code, updated from the commits, and every part cites the files it stands for. It can be walked, questioned and annotated.</li>
           <li><strong>Compared with chatting with an AI about code.</strong> A chat has no shared picture, and the answer scrolls away. Here the question carries what you are looking at, the answer is kept on the part it is about with its citations, and people in an inspection see the same map and each other's notes.</li>
+          <li><strong>Compared with a monitoring dashboard.</strong> A dashboard says a resource is failing. The map says which part of the code runs on it, which features and scenarios pass through it, which commits last changed it, and what the inspection noted there.</li>
         </ul>
         <p>In each case the people stay in charge of the design. The agent explains and proposes; people decide what is good, what must change and how urgently, and approve every fix in their own tools. AI can write more code than people can read. BigBrain does not ask people to read it. That is what a review was always for.</p>
       </div>
@@ -695,7 +744,7 @@
           <input id="beta-code-input" type="text" autocomplete="off" spellcheck="false" />
           <button type="submit" class="button">Show the downloads</button>
           <p id="beta-code-note" class="note"></p>
-          <p class="note">Need a code? Write to <a href="mailto:Info@BigBrainCorp.com">Info@BigBrainCorp.com</a> and say which Mac you will use it on.</p>
+          <p class="note">Need a code? Write to <a href="mailto:Info@BigBrainCorp.com">Info@BigBrainCorp.com</a> and say which Mac you will use it on and which cloud your system runs on.</p>
         </form>
         <div id="downloads-content" hidden>
         <div class="downloads" id="downloads">
