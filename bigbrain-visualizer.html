@@ -504,7 +504,7 @@
           </div>
           <div class="reason">
             <h3>Watch it run on the same map</h3>
-            <p>Switch to Activity and the map you inspected shows the system live: calls moving between the parts, the busy ones and the idle ones, and counters for what people do. Drag back over the last day to see an earlier moment. It reads the monitoring your cloud already does, through your own sign-in, and only reads.</p>
+            <p>Switch to Activity and the map you inspected shows the system live: calls moving between the parts, the busy ones and the idle ones, and counters for what people do. Drag back over the last day, the last 3 days or the last week to see an earlier moment. It reads the monitoring your cloud already does, through your own sign-in, and only reads.</p>
           </div>
           <div class="reason">
             <h3>When something breaks, see why</h3>
@@ -563,7 +563,7 @@
           <div class="flow-step">
             <div class="flow-num">6</div>
             <h3>Watch it run</h3>
-            <p>See the calls flow, which parts are busy and which are idle, and count the features you care about, such as bookings and payments. Slide back over the last day.</p>
+            <p>See the calls flow, which parts are busy and which are idle, and count the features you care about, such as bookings and payments. Slide back over the last day, the last 3 days or the last week.</p>
           </div>
           <div class="flow-step">
             <div class="flow-num">7</div>
@@ -620,7 +620,7 @@
           <ul>
             <li><strong>Where the calls go.</strong> Beads on a connection show calls: more beads, moving faster, mean more calls. A pale ring under a part means it is busy, and a dimmed part has nothing happening. A yellow ring means a part is near a limit or failing more calls than it should; a red ring means it is failing, at its limit, or one of your own alerts is firing on it.</li>
             <li><strong>Counters for what people do.</strong> Under Watching, choose the features to count, such as looks at the schedule, bookings and payments. Each shows how many times it has happened and its rate a minute, and a feature that follows another shows its count for each 100 of the one above. BigBrain counts how often, never who or what.</li>
-            <li><strong>Looking back.</strong> When Activity is switched on, the last day is read once, or 3 or 7 days by a setting. Drag the slider back to see the map and the counters at an earlier moment, and Play runs forward to now.</li>
+            <li><strong>Looking back.</strong> When Activity is switched on, the last day, the last 3 days or the last week is read once, as you choose in a setting. Drag the slider back to see the map and the counters at an earlier moment, and Play runs forward to now.</li>
             <li><strong>From the monitoring your cloud already does.</strong> Activity reads Azure Monitor, with Application Insights for counts by function, and Amazon CloudWatch, through your own sign-in in the Cloud tab. It only reads, it changes nothing, and nothing it reads is kept. The sign-in is held in memory and gone when BigBrain quits. Google Cloud is not read by Activity yet.</li>
             <li><strong>Only where the map fits.</strong> A map is made from code, and nothing in that says the code is what runs in your cloud. So a part whose map is known to differ from what runs there, or whose link to its cloud resource is in doubt, is not drawn as live: it is struck through, and its readings are listed apart, by resource, rather than put on the wrong part.</li>
             <li><strong>Your clouds, side by side.</strong> Tick which clouds are laid over the map, none, one or several, across Azure, AWS and Google Cloud, and give each a name of your own, such as Production or Staging. Code and Cloud lists where the two are not linked: a part with no resource, or a resource that belongs to no part.</li>
