@@ -440,88 +440,9 @@
           <li><strong>AWS</strong> charges a small amount for each thousand metrics read from CloudWatch.</li>
           <li>Recording more in your app, so that features that share a call can be told apart, is more data sent, and that is the part of a monitoring bill that grows.</li>
           </ul>
-          <h3 id="events-what-your-monitoring-and-your-app-report">Events: what your monitoring and your app report</h3>
-          <p>Figures say how much is happening. An <strong>event</strong> says that one thing happened: an alert fired in a monitoring product, a deployment finished, your app caught an error and carried on. Activity can show these on the map as they come.</p>
-          <p>BigBrain holds no key for any monitoring product and never calls one. Whatever wants its events on the map writes them to one place in your own cloud, a <strong>mailbox</strong>, and BigBrain looks there with the sign-in it already has. It looks and takes nothing out, so everyone who may read the mailbox sees every event, and two people watching see the same ones.</p>
-          <p>Events are an addition. With no mailbox, or no right to read it, Activity is exactly as it was and says nothing. So far the mailbox is read on Azure only.</p>
-          <p><strong>Making the mailbox on Azure</strong></p>
-          <p>The mailbox is a queue named <code>bigbrain</code> in a storage account that is among the resources chosen for the system in the Cloud tab. A storage account the system already has will do; a queue costs nothing to exist. BigBrain finds it by its name, so there is nothing to enter.</p>
-          <p>In Terminal, signed in with <code>az login</code>, with your own values in place of the words in angle brackets:</p>
-          <pre><code># Let yourself create the queue and put test events in it.
-az role assignment create --assignee &lt;you@example.com&gt; \
-  --role "Storage Queue Data Contributor" --scope &lt;the storage account's resource id&gt;
-
-# Make the mailbox.
-az storage queue create --name bigbrain --account-name &lt;account&gt; --auth-mode login
-
-# Put a test event in it. It expires after fifteen minutes.
-az storage message put --queue-name bigbrain --account-name &lt;account&gt; --auth-mode login \
-  --time-to-live 900 \
-  --content '{"source":"test","kind":"alert","severity":"warning","part":"&lt;a part's name&gt;","title":"A test event"}'</code></pre>
-          <p>A role can take a few minutes to take effect. Who needs which role on the queue:</p>
-          <div class="table-wrap"><table><thead><tr><th>Who</th><th>Role</th></tr></thead><tbody><tr><td>Each person who is to see events in BigBrain</td><td>Storage Queue Data Reader</td></tr><tr><td>Your app, if it writes its own events</td><td>Storage Queue Data Message Sender</td></tr><tr><td>Whoever sets it up and sends test events</td><td>Storage Queue Data Contributor</td></tr></tbody></table></div>
-          <p>Many companies give the reader role to their DevOps staff only. They see events; everyone else uses Activity without them.</p>
-          <p><strong>Signing in.</strong> When you sign in to Azure, the approval lists a second short-lived token, for storage. It is what lets BigBrain look at the queue. BigBrain uses it for one request only, a look at the queue named <code>bigbrain</code>, and like the first token it is kept in memory and gone when BigBrain quits. If you signed in before the mailbox existed, switch Activity off and on again to have it looked for.</p>
-          <p><strong>What you see</strong></p>
-          <ul>
-          <li>The Activity panel gains an <strong>Events</strong> list, newest first: the title, who reported it, the part, and the time. Click one to go to its part.</li>
-          <li>A part with an open alert turns red for a critical one and yellow for anything less, and says who reported what. It clears when the reporter sends a recovery, or after fifteen minutes with nothing further.</li>
-          <li>The same thing reported again within five minutes is one row with a count.</li>
-          <li><strong>Filter…</strong> chooses what is reported to you: the least serious to show, which kinds, only events on the map, and words or sources to leave out. It is kept with the system.</li>
-          <li>Right-click an event and choose <strong>Count This Event</strong>, and it joins the Watching list as a counter: how many times it has come since Activity was switched on. It stays there, at zero until it happens, the next time you switch Activity on.</li>
-          <li>Events are read from when Activity was switched on, and are not kept after it is switched off. BigBrain is for watching and investigating now; looking back over a past incident is done in the products that hold the history.</li>
-          </ul>
-          <p>On Azure a look shows the 32 events at the front of the queue. If more are waiting, the panel says so, and they show as the ones in front expire. If you see that often, send fewer: choose which monitors notify the mailbox.</p>
-          <p><strong>What an event must say</strong></p>
-          <p>One small piece of JSON. Only <code>title</code> is required.</p>
-          <pre><code>{
-  "id": "dd-8842117",
-  "time": "2026-11-21T14:44:05Z",
-  "source": "datadog",
-  "kind": "alert",
-  "severity": "critical",
-  "resource": "/subscriptions/.../sites/orders-func",
-  "title": "Checkout error rate above 5%",
-  "detail": "12% of requests failed over 5 minutes",
-  "link": "https://example.com/monitors/8842117"
-}</code></pre>
-          <ul>
-          <li><code>kind</code> is <code>alert</code>, <code>recovered</code>, <code>deployment</code> or <code>note</code> (a note when not given). A recovery carries the same <code>id</code> as its alert.</li>
-          <li><code>severity</code> is <code>critical</code>, <code>warning</code> or <code>info</code>.</li>
-          <li><code>resource</code> is the cloud resource's own id, or use <code>part</code> with the name of a part of the map. With neither, the event is listed as not on the map.</li>
-          <li>An alert from Azure Monitor sent in its common alert form is read as it comes.</li>
-          </ul>
-          <p>A monitoring product reaches the queue through whatever it offers for your cloud. Steps for each product will be added here as each is tried.</p>
-          <p><strong>Your app reporting what only it knows</strong></p>
-          <p>Some things no monitor sees, because nothing failed: your app caught an error and retried, fell back to a second supplier, or hit a limit and told the user to wait. Your app can write these to the mailbox itself.</p>
-          <p>Give the app's managed identity the <strong>Storage Queue Data Message Sender</strong> role on the queue, so there is no secret in its settings. Then, in Python:</p>
-          <pre><code>import json, uuid, datetime
-from azure.identity import DefaultAzureCredential
-from azure.storage.queue import QueueClient
-
-mailbox = QueueClient("https://&lt;account&gt;.queue.core.windows.net", "bigbrain",
-                      credential=DefaultAzureCredential())
-
-def tell_bigbrain(title, detail="", kind="note", severity=None):
-    event = {"id": str(uuid.uuid4()),
-             "time": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-             "source": "app", "kind": kind, "title": title, "detail": detail,
-             "resource": "&lt;this app's resource id&gt;"}
-    if severity: event["severity"] = severity
-    try:
-        mailbox.send_message(json.dumps(event), time_to_live=900)
-    except Exception:
-        pass  # telling BigBrain must never break the app</code></pre>
-          <p>Rules worth keeping:</p>
-          <ul>
-          <li><strong>Report the notable, not the routine.</strong> Not one event for every request.</li>
-          <li><strong>Hold a repeat back.</strong> If something happens many times a minute, send one event a minute that says how many: "Rate limited by the model 14 times in the last minute".</li>
-          <li><strong>Never let it break or slow the app.</strong> A failed write is ignored.</li>
-          <li><strong>No personal or secret data</strong> in the title or detail.</li>
-          </ul>
-          <p><strong>This does not replace Application Insights.</strong> They do different jobs, and an app that cares about something should usually do both:</p>
-          <div class="table-wrap"><table><thead><tr><th></th><th>Application Insights</th><th>The BigBrain mailbox</th></tr></thead><tbody><tr><td>For</td><td>The record: every occurrence, with its details, kept for weeks</td><td>What someone watching should see now</td></tr><tr><td>Kept</td><td>As long as you set</td><td>Fifteen minutes</td></tr><tr><td>Volume</td><td>Every occurrence</td><td>A few, held back</td></tr><tr><td>Seen in BigBrain</td><td>Request counts by function, today</td><td>On the map, within seconds</td></tr></tbody></table></div>
-          <p>Take a call that is retried. Your app calls a supplier, is refused, tries again and succeeds; the user sees success and nothing is logged as failed. Record each retry in Application Insights, because that is where you will later count them and see which calls they were. That record does not reach BigBrain's map by itself: Activity reads request counts from Application Insights, not every record in it. To see retries building up while you watch, also send an event, held to one a minute. A warning turns the part yellow; a note only lists it.</p>
+          <h3 id="events-reporting-what-only-your-app-knows">Events: reporting what only your app knows</h3>
+          <p>Figures say how much is happening. They do not say that one thing happened: your app caught an error and carried on, a call was retried, a deployment finished. Showing reports like these on the map is planned, and it is not in this version. BigBrain reads no events today. There is nothing to set up for them, and signing in to your cloud asks for nothing on their account.</p>
+          <p>Alerts from your cloud's own rules are a different reading, and they are shown today: see <strong>Red from your own alerts</strong> under "Setting up your cloud for Activity" above.</p>
           <h3 id="a-part-that-needs-review">A part that needs review</h3>
           <p>Click a part, or its row under <strong>Needs review</strong>, and a panel opens at the top right of the map with what Activity knows about it:</p>
           <ul>
@@ -583,7 +504,7 @@ def tell_bigbrain(title, detail="", kind="note", severity=None):
             <a class="prev" href="cloud-what-the-system-runs-on.html"><small>Previous</small>Cloud: what the system runs on</a>
             <a class="next" href="sending-a-scenario-to-a-specialist.html"><small>Next</small>Sending a scenario to a specialist</a>
           </nav>
-          <p class="updated">Last updated December 6, 2026</p>
+          <p class="updated">Last updated December 8, 2026</p>
         </article>
       </div>
     </section>
