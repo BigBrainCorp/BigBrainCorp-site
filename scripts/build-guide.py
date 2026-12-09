@@ -9,6 +9,8 @@ top-level section (a "## " heading) into the output folder (guide/ beside this
 script's parent folder unless --out says otherwise), plus index.html with the
 guide's introduction and a table of contents. Pages that this script wrote
 earlier and that no longer correspond to a section are removed.
+When the pages go into the site's own guide/ folder, the site's sitemap.xml is
+updated to list every one of them.
 
 Only the Python standard library is used. The Markdown subset understood is the
 one the guide uses: headings, paragraphs, bulleted and numbered lists (nested,
@@ -835,6 +837,34 @@ def last_updated(md_path):
     return "%s %d, %d" % (date.strftime("%B"), date.day, date.year)
 
 
+SITE_URL = "https://bigbraincorp.com/"
+
+
+def update_sitemap(site_root, pages, updated):
+    """List the guide's pages in the site's sitemap.xml, each with the day the guide last changed.
+
+    Every entry under guide/ is replaced, so a chapter that was renamed or removed
+    leaves the sitemap with its page. The entries of the other pages are not touched.
+    """
+    path = os.path.join(site_root, "sitemap.xml")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as f:
+        text = f.read()
+    day = datetime.datetime.strptime(updated, "%B %d, %Y").date().isoformat()
+    block = re.compile(r"[ \t]*<url>\s*<loc>" + re.escape(SITE_URL) + r"guide/[^<]*</loc>.*?</url>\n*", re.S)
+    found = block.search(text)
+    at = found.start() if found else text.rindex("</urlset>")
+    text = text[:at] + "\x00" + block.sub("", text[at:])
+    entries = "".join(
+        "  <url>\n    <loc>%sguide/%s</loc>\n    <lastmod>%s</lastmod>\n"
+        "    <changefreq>weekly</changefreq>\n    <priority>%s</priority>\n  </url>\n\n"
+        % (SITE_URL, name, day, "0.6" if name == "index.html" else "0.5")
+        for name in pages)
+    write(path, text.replace("\x00", entries))
+    print("listed %d guide pages in sitemap.xml (%s)" % (len(pages), day))
+
+
 # ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
@@ -926,6 +956,9 @@ def main(argv):
             if GENERATED_MARK in head:
                 os.remove(path)
                 print("removed stale page", name)
+
+    if os.path.abspath(out_dir) == os.path.join(site_root, "guide"):
+        update_sitemap(site_root, written, updated)
 
     unused_shots = sorted(set(SCREENSHOTS) - {s["title"] for s in sections}
                           - {b["text"] for s in sections for b in s["blocks"] if b["type"] == "heading"})
