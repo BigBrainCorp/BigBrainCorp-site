@@ -155,27 +155,28 @@
         <ul>
           <li><strong>Reads</strong> the checkouts you point it at, through the coding agent you already have installed, Claude Code or GitHub Copilot, which runs under your own account with its provider.</li>
           <li><strong>Writes</strong> the map and everything you add to it into a folder on your Mac, and the files you choose to export where you choose to put them.</li>
-          <li><strong>Talks to one server of ours</strong>, the license service, about your account, your seat and your Mac, and to our download storage for updates. Nothing else.</li>
-          <li><strong>Does not read</strong> your clipboard, keychain, browser data or files outside the folders you choose, and does not need administrator rights.</li>
+          <li><strong>Talks to one server of ours</strong>, the license service, about your account, your seat and your Mac, and to our download storage for updates.</li>
+          <li><strong>Reaches others only for these</strong>: the hosted identity service when you sign in; three public sites, apple.com, cloudflare.com and microsoft.com, to read the time, which sends them nothing of yours; your own cloud, Azure, AWS or Google Cloud, when you use Cloud or Activity, with your own sign-in and read only; your own git host when you share a library with your team, through the git on your Mac; and a headset you link, on your own network.</li>
+          <li><strong>Does not read</strong> your clipboard, browser data or files outside the folders you choose, and does not need administrator rights. In the Keychain it reads only what it put there itself: the passwords of BigBrain files you have opened or made, and the key of a headset you link.</li>
         </ul>
       </div>
 
       <div class="doc-section">
         <h2>What Leaves Your Mac</h2>
         <p>Your code does not. Nor does the map, a scenario, a comment, a To Do or a note. The license service has no field for any of them: each request the app can make is a short message about your account, your seat or your Mac, every request body is capped at a few kilobytes, and a request with a field the service does not expect is refused outright. Files you send to a specialist go from you to them, by whatever means you choose, and never through us.</p>
-        <p>What the app does send us, over TLS, is listed in full in the <a href="privacy.html#visualizer">Privacy Policy</a>: a signed token naming your verified email when you sign in, a device hash and an optional name for your Mac when you activate, and the refreshes that keep your seat current. The coding agent you use sends what it reads to its own provider, under your account and that provider's terms; we do not see that traffic and receive nothing from it.</p>
+        <p>What the app does send us, over TLS, is listed in full in the <a href="privacy.html#visualizer">Privacy Policy</a>: a signed token naming your verified email when you sign in, a device hash, your Mac's name as it is set in macOS and the app's version when you activate, and the refreshes that keep your seat current. The coding agent you use sends what it reads to its own provider, under your account and that provider's terms; we do not see that traffic and receive nothing from it. When you use Cloud or Activity, the app asks your own cloud for its resources and its monitoring figures with your own sign-in; those requests go to your cloud provider, not to us.</p>
         <p>The app sends us no telemetry or analytics.</p>
       </div>
 
       <div class="doc-section">
         <h2>Signing In Without a Password</h2>
-        <p>You sign in with Apple, Google or Microsoft at a hosted identity service, Microsoft Entra External ID. The app is a native Mac app and holds no secret of its own: it uses the standard authorization code flow with PKCE, and the identity service hands it a signed token naming your verified email address. The license service checks that token against the one issuer it trusts and requires the email to be marked verified. No password passes through the app or our service, and we hold no credentials for any provider. The session the service then gives the app is kept by the service only as a hash, so a copy of our records could not be used to sign in as you.</p>
+        <p>You sign in with Apple, Google or Microsoft at a hosted identity service, Microsoft Entra External ID. The app is a native Mac app and holds no secret of its own: it uses the standard authorization code flow with PKCE, and the identity service hands it a signed token naming your verified email address. The license service checks that token against the one issuer it trusts, and relies on that identity service to have verified the email address. No password passes through the app or our service, and we hold no credentials for any provider. The session the service then gives the app is kept by the service only as a hash, so a copy of our records could not be used to sign in as you.</p>
       </div>
 
       <div class="doc-section">
         <h2>Seats Checked by Signature on Your Mac</h2>
         <p>When you activate, the license service gives the app a signed entitlement: a short document naming your account, your seat, the device hash of your Mac and an end date, signed with an Ed25519 key. The app checks the signature with the matching public key built into it, and checks that the device hash is this Mac's, before it lets you build. That check happens on your Mac and needs no network. The entitlement is good for 30 days, or until what backs the seat ends if that is sooner, and the app refreshes it from the service after a day so a seat that has moved or ended is noticed quickly.</p>
-        <p>The private signing key lives in Azure Key Vault and is read by the service at run time; it is never on your Mac, on this site, or in the app. The Stripe keys, the operator key and the beta code live in the same vault.</p>
+        <p>The private signing key lives in Azure Key Vault and is read by the service at run time; it is never on your Mac, on this site, or in the app. The operator key and the beta code live in the same vault, and the Stripe keys will when payments open.</p>
         <p>The device hash is a one-way SHA-256 hash of stable hardware identifiers, made on your Mac. Given the hash, the identifiers cannot be recovered, so it cannot identify you or locate your Mac. It exists so one seat can be on one Mac at a time.</p>
       </div>
 
@@ -184,7 +185,7 @@
         <ul>
           <li><strong>TLS everywhere.</strong> The app, the download listing on the product page, and Stripe's calls all reach the service through an API gateway over HTTPS only. There is no plain HTTP address.</li>
           <li><strong>Strict requests.</strong> Every request body is parsed against a fixed shape; unknown fields and oversize bodies are refused. Requests are rate limited.</li>
-          <li><strong>Secrets in Key Vault.</strong> The signing key, storage credentials, Stripe keys, the operator key and the beta code are Key Vault references, not settings typed into the service.</li>
+          <li><strong>Secrets in Key Vault.</strong> The signing key, the credentials for the storage that holds your records and the downloads, the operator key and the beta code are Key Vault references, not settings typed into the service. The Stripe keys will be when payments open.</li>
           <li><strong>An audit trail.</strong> Every sign-in, activation, refusal, beta license, free access grant and payment event is recorded, so a question about an account can be answered and a seat moving in an odd pattern can be looked at by a person.</li>
           <li><strong>Downloads apart from records.</strong> The builds are served from storage that holds nothing else and can be read only by address, never listed. Your records are not in it.</li>
         </ul>
@@ -193,7 +194,7 @@
       <div class="doc-section">
         <h2>How to Verify the App Is Genuine</h2>
         <p>Every build is <strong>code-signed with an Apple Developer ID</strong> and <strong>notarized by Apple</strong>. Gatekeeper checks the app when you first open it; if macOS opened it without a warning, it has already confirmed the app came from BigBrainCorp LLC and has not been changed since it was signed. To check by hand, in Terminal:</p>
-        <p><code>spctl --assess --type exec --verbose "/Applications/BigBrain System Visualizer.app"</code></p>
+        <p><code>spctl --assess --type exec --verbose "/Applications/BigBrainSystemVisualizer.app"</code></p>
         <p>A genuine build returns <code>accepted source=Notarized Developer ID</code>. If you see a warning that the developer cannot be verified, do not open the app and write to <a href="mailto:Info@BigBrainCorp.com">Info@BigBrainCorp.com</a>.</p>
         <p>The download listing shows each build's SHA-256 as a second check. Compare it with the output of <code>shasum -a 256</code> on the zip you downloaded. Updates arrive through the app's built-in updater over HTTPS, and each update is signed and notarized like the first download.</p>
       </div>
