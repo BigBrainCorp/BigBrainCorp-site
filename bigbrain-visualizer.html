@@ -511,8 +511,8 @@
             <p>A red part opens with what is wrong, the features and scenarios that depend on it, the recent commits to its code and what the inspection noted there. Investigate asks your agent to rank the likely causes: a weakness in the design, a fault in the cloud or a service, or a recent change. Then fix it with your agent, and add the test or promise that would have caught it.</p>
           </div>
           <div class="reason">
-            <h3>Plan a change, and try it first</h3>
-            <p>Plan a Change works out what a change touches, from the map and with no agent, and keeps how each part was doing before. Try it in a staging environment or roll it out blue-green, with the map showing how each side is doing as you decide the next step, and after release see each part beside its figures before.</p>
+            <h3>Plan a change, and watch it tested</h3>
+            <p>Plan a Change shows what a change to a part could affect: the features, scenarios and tests that pass through it, worked out from the map with no agent. Tick your staging cloud to watch the change being tested there on the same map, and save a baseline before and after to compare for yourself.</p>
           </div>
           <div class="reason">
             <h3>Learn it on the demo first</h3>
@@ -573,7 +573,7 @@
           <div class="flow-step">
             <div class="flow-num">8</div>
             <h3>Plan the next change</h3>
-            <p>Inspect the part you mean to change on the map, and plan the change knowing every feature and scenario it touches. Then test it before release, in a staging environment or with a blue-green deployment, and watch the results on the same map to decide when to release.</p>
+            <p>Inspect the part you mean to change on the map, and plan the change knowing every feature and scenario it touches. Then have it tested before release in a staging environment, and watch what staging does on the same map to decide when to release.</p>
           </div>
         </div>
       </div>
@@ -638,15 +638,13 @@
         </div>
 
         <div class="capability" id="testing">
-          <h3>Planning and trying a change</h3>
-          <p>Plan a change on the map, test it before your users see it, and compare how the system runs before and after release. BigBrain only watches and records: you and your team make the change, in your own code and cloud.</p>
+          <h3>Planning a change</h3>
+          <p>See what a change could affect before you make it, watch it being tested in staging, and save how the system runs before and after. BigBrain only watches: you and your team make the change and run the tests, in your own code and cloud.</p>
           <ul>
-            <li><strong>Planning a change.</strong> Select a part and click Plan a Change. BigBrain works the plan out from the map and the catalog, with no agent: what the change touches, which is the features and scenarios that pass through the part, and the parts to watch afterward. Record the Figures Before keeps how each touched part was doing while nothing has changed.</li>
-            <li><strong>The test pass, with what was observed.</strong> The plan lists the scenarios to walk, the features to try by hand and the tests tied to the part, and you record each result yourself. Before the first test it lists what a test may itself do, such as reach data or a payment service it shares with production. Choose how the change is tested: before release, away from the live system; on the live system; or behind a feature flag. With Activity on, Try It watches the parts of a scenario while you do it in your own app, and says what it saw, such as "about 3 calls received between 14:02 and 14:06", never that the step passed.</li>
-            <li><strong>The map of the next release.</strong> Add a Map of the Next Release makes a second, linked map of the code as it will be once the change is released, from the commits on your Mac. It needs no cloud and no staging environment. How the Maps Differ lists what is on one map only, and the map you watch production on changes only when you update it on purpose.</li>
+            <li><strong>What a change could affect.</strong> Select a part and click Plan a Change. BigBrain works it out from the map and the catalog, with no agent: each scenario that passes through the part, each feature no scenario shows, and the tests tied to it, with what is not known said as such. It is there to help you write your own test plan. BigBrain does not run tests or keep their results.</li>
+            <li><strong>Staging, on the same map.</strong> Read your staging cloud like any other and give it a name. Untick production and tick Staging, and the same map is read against it: Activity shows the test traffic, and a part that fails under test turns red there before any user sees it. There is no second map to make or keep.</li>
             <li><strong>The Tests layer.</strong> Find the Tests has your coding agent read the tests and tie each one to the parts and scenario steps it checks. Every scenario step has a Tests card, and the Tests checkbox colors the map: green where tests run by themselves, amber where they run only by hand, gray where there are none. What is not tested becomes a To Do with a priority.</li>
-            <li><strong>A blue-green deployment.</strong> Rather than change a backend in place, a new one is set up beside it and the requests are moved over a share at a time, so the old one is there to go back to. In demo 6, Planning a change, a larger booking backend, green, is added beside the old one, blue. Green is tried with no members on it, then given 10 percent of the booking requests, then half. At half, green fails about one call in eight while blue fails almost none, so the requests go back to blue in one step. Once green is fixed, it takes 10 percent, half, and then all of them. Each backend's calls, failures and time to answer show on its own resource, side by side.</li>
-            <li><strong>Before and after.</strong> Once the change is released, the plan compares each touched part with its figures before, one measure at a time: calls, the share of calls failing, time to answer and load, each higher, lower or about the same. It is what was observed, not a verdict on the change.</li>
+            <li><strong>A baseline you keep.</strong> Save Baseline, in the Activity panel, writes how each part is doing to a file of your own: calls, the share of calls failing, time to answer and load, with the stretch it covers and where it was read from. Save one before a change and another after it, and compare them yourself. BigBrain stores no baseline and compares none.</li>
           </ul>
         </div>
 
@@ -669,7 +667,7 @@
           <div class="row demo-break"><p>Then the studio running, in Activity, on recorded activity.</p></div>
           <div class="row"><p>4. Walking the floor<small>A busy evening at the studio, as a store manager walks the floor: where members are, what is busy and what is idle, and counters for the schedule, bookings and payments as a popular class opens.</small></p></div>
           <div class="row"><p>5. Something is wrong<small>The same evening, and payments stop being recorded. Maya sees it in her counters and on the map, finds the feature it affects and the change made two hours before, and the agent's investigation weighs the design, the cloud and that change.</small></p></div>
-          <div class="row"><p>6. Planning a change<small>January is the studio's busiest month, and the booking backend is already near its limit every evening. Maya moves to a larger backend with a blue-green deployment: the current backend, blue, keeps serving members while the new one, green, is set up beside it. She plans the change, sees the features it touches, records how blue is doing, and tries green before any member reaches it. Then the booking requests move to green a share at a time, 10 percent and then half. When green starts failing calls, they all go back to blue in one step. Once green is fixed it takes 10 percent, half and then everything, and blue is removed after a time to watch. Both backends' figures are shown side by side throughout.</small></p></div>
+          <div class="row"><p>6. Planning a change<small>January is the studio's busiest month, and the booking backend is already near its limit every evening. Maya plans a change to lighten its load, and has it tested in her staging environment before the production environment her members use is updated. She sees the features and scenarios the change could affect, saves a baseline in production, and reads the same map against Staging while her developer tests. A failure shows there and is fixed before any member meets it. After the change is in production she saves a second baseline and compares the two herself.</small></p></div>
         </div>
       </div>
     </section>
